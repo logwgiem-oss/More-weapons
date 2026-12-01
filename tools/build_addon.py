@@ -17,12 +17,12 @@ BP = WORK / "Skybound_BP"
 RP = WORK / "Skybound_RP"
 
 ITEMS = {
-    "skybreaker": ("Skybreaker", "Launches the entity you hit and grants 10 seconds of Slow Falling.", "hit"),
-    "blink_dagger": ("Blink Dagger", "Teleports you a short distance in the direction you look.", "use"),
-    "gravity_hammer": ("Gravity Hammer", "Lifts the entity you hit.", "hit"),
-    "wind_katana": ("Wind Katana", "Pushes the entity you hit back with a gust.", "hit"),
-    "thunder_sword": ("Thunder Sword", "Adds a brief slowing effect and electric sparks to the entity you hit.", "hit"),
-    "void_staff": ("Void Staff", "Briefly lifts nearby non-player mobs.", "use"),
+    "skybreaker": ("Skybreaker - HIT a target to launch it", "Hit a target to launch it and give it 10 seconds of Slow Falling.", "hit"),
+    "blink_dagger": ("Blink Dagger - USE to blink forward", "Use the item to teleport a short distance in the direction you look.", "use"),
+    "gravity_hammer": ("Gravity Hammer - HIT to lift a target", "Hit a target to send it upward.", "hit"),
+    "wind_katana": ("Wind Katana - HIT to gust-push", "Hit a target to push it backward with a gust.", "hit"),
+    "thunder_sword": ("Thunder Sword - HIT to zap and slow", "Hit a target to briefly slow it and create electric sparks.", "hit"),
+    "void_staff": ("Void Staff - USE to float nearby mobs", "Use the item to briefly lift nearby non-player mobs.", "use"),
 }
 
 PALETTES = {
