@@ -1,4 +1,4 @@
-import { world, EquipmentSlot } from "@minecraft/server";
+import { world, system, EquipmentSlot } from "@minecraft/server";
 
 const HIT_ITEMS = {
   "skybound:skybreaker": "skybreaker",
@@ -34,6 +34,15 @@ function spawnRing(dimension, center, particle, radius, count = 24, yOffset = 0.
     try {
       dimension.spawnParticle(particle, point);
     } catch {}
+  }
+}
+
+function spawnExpandingRing(dimension, center, particle, startRadius, endRadius, steps = 5, count = 24, yOffset = 0.12) {
+  for (let step = 0; step < steps; step++) {
+    const radius = startRadius + ((endRadius - startRadius) * step) / Math.max(1, steps - 1);
+    system.runTimeout(() => {
+      spawnRing(dimension, center, particle, radius, count, yOffset);
+    }, step * 2);
   }
 }
 
@@ -89,8 +98,8 @@ world.afterEvents.entityHitEntity.subscribe((event) => {
       });
       target.addEffect("levitation", 30, { amplifier: 0, showParticles: true });
       // Hammer shockwave: two concentric ground-level rings.
-      spawnRing(dimension, location, "minecraft:basic_smoke_particle", 1.0, 24, 0.08);
-      spawnRing(dimension, location, "minecraft:critical_hit_emitter", 1.65, 32, 0.12);
+      spawnExpandingRing(dimension, location, "minecraft:basic_smoke_particle", 0.65, 3.0, 6, 28, 0.08);
+      spawnExpandingRing(dimension, location, "minecraft:critical_hit_emitter", 1.0, 2.5, 5, 28, 0.18);
       spawnBurst(dimension, location, "minecraft:basic_smoke_particle", 10, 0.55);
     } else if (ability === "wind") {
       target.applyImpulse({
@@ -167,7 +176,7 @@ world.afterEvents.itemUse.subscribe((event) => {
       } catch {}
     }
     // A dark-magic pulse spreads out from the caster.
-    spawnRing(player.dimension, center, "minecraft:portal", 1.2, 28, 0.2);
-    spawnRing(player.dimension, center, "minecraft:enchanting_table_particle", 2.0, 36, 0.65);
+    spawnExpandingRing(player.dimension, center, "minecraft:portal", 0.5, 3.2, 6, 28, 0.2);
+    spawnExpandingRing(player.dimension, center, "minecraft:enchanting_table_particle", 1.0, 2.8, 5, 32, 0.65);
   }
 });
