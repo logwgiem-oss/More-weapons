@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "skybound_battle_items",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "skybreaker": { "textures": "textures/items/skybreaker" },
+    "blink_dagger": { "textures": "textures/items/blink_dagger" },
+    "gravity_hammer": { "textures": "textures/items/gravity_hammer" },
+    "wind_katana": { "textures": "textures/items/wind_katana" },
+    "thunder_sword": { "textures": "textures/items/thunder_sword" },
+    "void_staff": { "textures": "textures/items/void_staff" }
+  }
+}
