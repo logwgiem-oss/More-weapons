@@ -3,15 +3,15 @@
   "header": {
     "name": "Skybound Battle Items Resources",
     "description": "Textures for Skybound Battle Items.",
-    "uuid": "7f6a9f34-2a11-4b8b-9f18-8e0c8d0a1b23",
-    "version": [1, 0, 2],
+    "uuid": "d8b7e206-5c41-4f93-b260-a4e8c1d50f21",
+    "version": [1, 0, 3],
     "min_engine_version": [1, 21, 80]
   },
   "modules": [
     {
       "type": "resources",
-      "uuid": "7f6a9f34-2a11-4b8b-9f18-8e0c8d0a1b24",
-      "version": [1, 0, 2]
+      "uuid": "d8b7e206-5c41-4f93-b260-a4e8c1d50f22",
+      "version": [1, 0, 3]
     }
   ]
 }
