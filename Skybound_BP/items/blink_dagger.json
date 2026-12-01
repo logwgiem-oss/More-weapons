@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "skybound:blink_dagger",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "Blink Dagger - USE to teleport forward" },
+      "minecraft:icon": { "textures": { "default": "blink_dagger" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:glint": true,
+      "minecraft:use_modifiers": { "use_duration": 0.1, "movement_modifier": 1.0 }
+    }
+  }
+}
