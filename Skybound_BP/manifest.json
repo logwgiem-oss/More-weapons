@@ -3,28 +3,28 @@
   "header": {
     "name": "Skybound Battle Items",
     "description": "Custom weapons and movement abilities.",
-    "uuid": "7f6a9f34-2a11-4b8b-9f18-8e0c8d0a1b21",
-    "version": [1, 0, 2],
+    "uuid": "c2a4f91e-7d63-4b82-a150-93e6b7d40f11",
+    "version": [1, 0, 3],
     "min_engine_version": [1, 21, 80]
   },
   "modules": [
     {
       "type": "data",
-      "uuid": "7f6a9f34-2a11-4b8b-9f18-8e0c8d0a1b22",
-      "version": [1, 0, 2]
+      "uuid": "c2a4f91e-7d63-4b82-a150-93e6b7d40f12",
+      "version": [1, 0, 3]
     },
     {
       "type": "script",
       "language": "javascript",
-      "uuid": "7f6a9f34-2a11-4b8b-9f18-8e0c8d0a1b25",
-      "version": [1, 0, 2],
+      "uuid": "c2a4f91e-7d63-4b82-a150-93e6b7d40f13",
+      "version": [1, 0, 3],
       "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
     {
-      "uuid": "7f6a9f34-2a11-4b8b-9f18-8e0c8d0a1b23",
-      "version": [1, 0, 2]
+      "uuid": "d8b7e206-5c41-4f93-b260-a4e8c1d50f21",
+      "version": [1, 0, 3]
     },
     {
       "module_name": "@minecraft/server",
