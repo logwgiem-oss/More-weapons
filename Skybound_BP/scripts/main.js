@@ -34,9 +34,9 @@ world.afterEvents.entityHitEntity.subscribe((event) => {
   try {
     if (ability === "skybreaker") {
       target.applyImpulse({
-        x: direction.x * 0.95,
-        y: 2.25,
-        z: direction.z * 0.95
+        x: direction.x * 0.22,
+        y: 5.5,
+        z: direction.z * 0.22
       });
       target.addEffect("slow_falling", 200, { amplifier: 0, showParticles: true });
       target.dimension.spawnParticle("minecraft:critical_hit_emitter", target.location);
