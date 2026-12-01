@@ -1,43 +1,27 @@
-# Skybound Battle Items (Bedrock)
+# Skybound Battle Items
 
-A Minecraft Bedrock add-on project with custom weapons, textures, and scripted abilities.
+This repository contains the **native Minecraft Bedrock add-on source files**.
+
+## Folder layout
+
+- `Skybound_BP/` — behavior pack manifest, item JSON definitions, and JavaScript abilities.
+- `Skybound_RP/` — resource pack manifest and item texture atlas.
 
 ## Weapons
 
-- **Skybreaker** — on a successful hit, launches the entity struck upward, applies 10 seconds of Slow Falling, and adds a controlled horizontal push. The attacker is not launched.
-- **Blink Dagger** — teleports its user a short distance in the direction they are looking.
-- **Gravity Hammer** — gives the entity struck a short upward lift.
-- **Wind Katana** — gives the entity struck a stronger horizontal gust.
-- **Thunder Sword** — adds a brief slowing effect and electric particles to the entity struck.
-- **Void Staff** — briefly lifts nearby non-player mobs.
+| Item | How to use |
+|---|---|
+| Skybreaker | Hit a target to launch it and give it 10 seconds of Slow Falling. |
+| Blink Dagger | Use the item to teleport forward in the direction you are looking. |
+| Gravity Hammer | Hit a target to lift it. |
+| Wind Katana | Hit a target to push it back. |
+| Thunder Sword | Hit a target to briefly slow it. |
+| Void Staff | Use the item to briefly lift nearby non-player mobs. |
 
-## Build
+## Import
 
-Run:
+The behavior pack and resource pack are separate folders. Package each as a `.mcpack`, or package both together as a `.mcaddon`.
 
-```bash
-python tools/build_addon.py
-```
+Requires Minecraft Bedrock 1.21.80 or later and the Script API dependency in the behavior pack manifest.
 
-This generates `dist/Skybound_Battle_Items.mcaddon`. The build script uses Pillow to draw the item textures:
-
-```bash
-python -m pip install pillow
-```
-
-## Install
-
-1. Open the generated `.mcaddon` with Minecraft Bedrock.
-2. Activate both the Skybound behavior pack and resource pack in world settings.
-3. Enable the scripting/creator experiment if your Bedrock version requests it.
-4. Test in a copy of your world first.
-
-## Compatibility
-
-Targets Bedrock 1.21.80+ and `@minecraft/server` 2.0.0. Minecraft's item schemas and scripting API can change between releases; this project has not been tested in every Bedrock version.
-
-## Notes
-
-- Hit effects are applied to the **target that was hit**, including player targets, not the attacker.
-- Knockback is deliberately tuned for battle arenas: a strong vertical launch with a more moderate horizontal push.
-- No real-world weapons or actions are represented; these are fictional in-game items.
+**Texture note:** The resource pack defines all six item texture identifiers. Add the matching PNG files under `Skybound_RP/textures/items/` to provide the custom artwork.
