@@ -6,7 +6,7 @@
       "menu_category": { "category": "equipment" }
     },
     "components": {
-      "minecraft:display_name": { "value": "Gravity Hammer - HIT to lift target" },
+      "minecraft:display_name": { "value": "item.skybound:gravity_hammer" },
       "minecraft:icon": { "textures": { "default": "gravity_hammer" } },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,
