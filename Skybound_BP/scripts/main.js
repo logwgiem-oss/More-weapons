@@ -7,6 +7,32 @@ const HIT_ITEMS = {
   "skybound:thunder_sword": "thunder"
 };
 
+const CUSTOM_DEATH_MESSAGE_KEYS = {
+  "skybound:skybreaker": "death.skybound.skybreaker",
+  "skybound:blink_dagger": "death.skybound.blink_dagger",
+  "skybound:gravity_hammer": "death.skybound.gravity_hammer",
+  "skybound:wind_katana": "death.skybound.wind_katana",
+  "skybound:thunder_sword": "death.skybound.thunder_sword",
+  "skybound:void_staff": "death.skybound.void_staff"
+};
+
+// Remember the last Skybound item used against a player so knockback,
+// levitation and other delayed damage can still receive the right message.
+const recentSkyboundHits = new Map();
+
+function rememberSkyboundHit(victim, attacker, itemId) {
+  if (!victim || !attacker || attacker.typeId !== "minecraft:player") return;
+  if (!CUSTOM_DEATH_MESSAGE_KEYS[itemId]) return;
+
+  const record = { attackerId: attacker.id, itemId };
+  recentSkyboundHits.set(victim.id, record);
+  system.runTimeout(() => {
+    if (recentSkyboundHits.get(victim.id) === record) {
+      recentSkyboundHits.delete(victim.id);
+    }
+  }, 200);
+}
+
 function getHeldItem(player) {
   try {
     return player.getComponent("minecraft:equippable")
@@ -65,7 +91,10 @@ world.afterEvents.entityHitEntity.subscribe((event) => {
   const target = event.hitEntity;
   if (!attacker || attacker.typeId !== "minecraft:player" || !target?.isValid) return;
 
-  const ability = HIT_ITEMS[getHeldItem(attacker)];
+  const heldItemId = getHeldItem(attacker);
+  rememberSkyboundHit(target, attacker, heldItemId);
+
+  const ability = HIT_ITEMS[heldItemId];
   if (!ability) return;
 
   const direction = getHorizontalDirection(attacker);
@@ -172,6 +201,7 @@ world.afterEvents.itemUse.subscribe((event) => {
       if (entity.id === player.id || entity.typeId === "minecraft:player") continue;
       try {
         entity.addEffect("levitation", 50, { amplifier: 0, showParticles: true });
+        rememberSkyboundHit(entity, player, "skybound:void_staff");
         spawnBurst(player.dimension, entity.location, "minecraft:portal", 6, 0.4);
       } catch {}
     }
@@ -179,4 +209,36 @@ world.afterEvents.itemUse.subscribe((event) => {
     spawnExpandingRing(player.dimension, center, "minecraft:portal", 0.5, 3.2, 6, 28, 0.2);
     spawnExpandingRing(player.dimension, center, "minecraft:enchanting_table_particle", 1.0, 2.8, 5, 32, 0.65);
   }
+});
+
+
+// Additional Skybound death messages. These are sent alongside, not instead
+// of, Minecraft's built-in death messages.
+world.afterEvents.entityDie.subscribe((event) => {
+  const victim = event.deadEntity;
+  if (!victim || victim.typeId !== "minecraft:player") return;
+
+  let record = recentSkyboundHits.get(victim.id);
+  recentSkyboundHits.delete(victim.id);
+
+  const directKiller = event.damageSource?.damagingEntity;
+  if (!record && directKiller?.typeId === "minecraft:player") {
+    const heldItemId = getHeldItem(directKiller);
+    if (CUSTOM_DEATH_MESSAGE_KEYS[heldItemId]) {
+      record = { attackerId: directKiller.id, itemId: heldItemId };
+    }
+  }
+
+  if (!record) return;
+  const messageKey = CUSTOM_DEATH_MESSAGE_KEYS[record.itemId];
+  if (!messageKey) return;
+
+  const killer = world.getAllPlayers().find((player) => player.id === record.attackerId);
+  const victimName = victim.nameTag || victim.name;
+  const killerName = killer?.nameTag || killer?.name || "Unknown";
+
+  world.sendMessage({
+    translate: messageKey,
+    with: [victimName, killerName]
+  });
 });
