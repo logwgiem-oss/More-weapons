@@ -8,12 +8,30 @@ const HIT_ITEMS = {
 };
 
 const CUSTOM_DEATH_MESSAGE_KEYS = {
-  "skybound:skybreaker": "death.skybound.skybreaker",
-  "skybound:blink_dagger": "death.skybound.blink_dagger",
-  "skybound:gravity_hammer": "death.skybound.gravity_hammer",
-  "skybound:wind_katana": "death.skybound.wind_katana",
-  "skybound:thunder_sword": "death.skybound.thunder_sword",
-  "skybound:void_staff": "death.skybound.void_staff"
+  "skybound:skybreaker": [
+    "death.skybound.skybreaker.1", "death.skybound.skybreaker.2",
+    "death.skybound.skybreaker.3", "death.skybound.skybreaker.4"
+  ],
+  "skybound:blink_dagger": [
+    "death.skybound.blink_dagger.1", "death.skybound.blink_dagger.2",
+    "death.skybound.blink_dagger.3", "death.skybound.blink_dagger.4"
+  ],
+  "skybound:gravity_hammer": [
+    "death.skybound.gravity_hammer.1", "death.skybound.gravity_hammer.2",
+    "death.skybound.gravity_hammer.3", "death.skybound.gravity_hammer.4"
+  ],
+  "skybound:wind_katana": [
+    "death.skybound.wind_katana.1", "death.skybound.wind_katana.2",
+    "death.skybound.wind_katana.3", "death.skybound.wind_katana.4"
+  ],
+  "skybound:thunder_sword": [
+    "death.skybound.thunder_sword.1", "death.skybound.thunder_sword.2",
+    "death.skybound.thunder_sword.3", "death.skybound.thunder_sword.4"
+  ],
+  "skybound:void_staff": [
+    "death.skybound.void_staff.1", "death.skybound.void_staff.2",
+    "death.skybound.void_staff.3", "death.skybound.void_staff.4"
+  ]
 };
 
 // Remember the last Skybound item used against a player so knockback,
@@ -230,8 +248,9 @@ world.afterEvents.entityDie.subscribe((event) => {
   }
 
   if (!record) return;
-  const messageKey = CUSTOM_DEATH_MESSAGE_KEYS[record.itemId];
-  if (!messageKey) return;
+  const messageKeys = CUSTOM_DEATH_MESSAGE_KEYS[record.itemId];
+  if (!messageKeys?.length) return;
+  const messageKey = messageKeys[Math.floor(Math.random() * messageKeys.length)];
 
   const killer = world.getAllPlayers().find((player) => player.id === record.attackerId);
   const victimName = victim.nameTag || victim.name;
