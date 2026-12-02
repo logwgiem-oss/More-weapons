@@ -6,7 +6,7 @@
       "menu_category": { "category": "equipment" }
     },
     "components": {
-      "minecraft:display_name": { "value": "Void Staff - USE to float nearby mobs" },
+      "minecraft:display_name": { "value": "item.skybound:void_staff" },
       "minecraft:icon": { "textures": { "default": "void_staff" } },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,
