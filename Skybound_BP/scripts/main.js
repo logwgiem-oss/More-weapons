@@ -180,3 +180,37 @@ world.afterEvents.itemUse.subscribe((event) => {
     spawnExpandingRing(player.dimension, center, "minecraft:enchanting_table_particle", 1.0, 2.8, 5, 32, 0.65);
   }
 });
+
+// Extra localized announcements for kills made with Skybound items.
+// These are additional chat messages; vanilla Minecraft death messages are untouched.
+const SKYBOUND_DEATH_MESSAGES = {
+  "skybound:skybreaker": "death.skybound.skybreaker",
+  "skybound:blink_dagger": "death.skybound.blink_dagger",
+  "skybound:gravity_hammer": "death.skybound.gravity_hammer",
+  "skybound:wind_katana": "death.skybound.wind_katana",
+  "skybound:thunder_sword": "death.skybound.thunder_sword",
+  "skybound:void_staff": "death.skybound.void_staff"
+};
+
+world.afterEvents.entityDie.subscribe((event) => {
+  const killer = event.damageSource?.damagingEntity;
+  if (!killer || killer.typeId !== "minecraft:player") return;
+
+  const itemId = getHeldItem(killer);
+  const messageKey = SKYBOUND_DEATH_MESSAGES[itemId];
+  if (!messageKey) return;
+
+  const victim = event.deadEntity;
+  const victimName = victim.nameTag || victim.typeId.replace("minecraft:", "");
+  const killerName = killer.nameTag || killer.name || "Unknown";
+
+  try {
+    world.sendMessage({
+      translate: messageKey,
+      with: [victimName, killerName]
+    });
+  } catch (error) {
+    console.warn("Skybound death message failed: " + error);
+  }
+});
+
