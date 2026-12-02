@@ -6,7 +6,7 @@
       "menu_category": { "category": "equipment" }
     },
     "components": {
-      "minecraft:display_name": { "value": "Blink Dagger - USE to teleport forward" },
+      "minecraft:display_name": { "value": "item.skybound:blink_dagger" },
       "minecraft:icon": { "textures": { "default": "blink_dagger" } },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,
